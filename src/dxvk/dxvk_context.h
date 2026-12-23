@@ -1872,9 +1872,9 @@ namespace dxvk {
 
     void flushImplicitResolves();
 
-    void beginCurrentCommands();
+    void beginCurrentCommands(bool beginLabels = true);
 
-    void endCurrentCommands();
+    void endCurrentCommands(bool endLabels = true);
 
     void splitCommands();
 

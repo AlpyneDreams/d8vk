@@ -167,8 +167,8 @@ namespace dxvk {
 
   Rc<DxvkCommandList> DxvkContext::beginExternalRendering() {
     // Flush and invalidate everything
-    endCurrentCommands();
-    beginCurrentCommands();
+    endCurrentCommands(false);
+    beginCurrentCommands(false);
 
     return m_cmd;
   }
@@ -8326,8 +8326,9 @@ namespace dxvk {
   }
 
 
-  void DxvkContext::beginCurrentCommands() {
-    beginActiveDebugRegions();
+  void DxvkContext::beginCurrentCommands(bool beginLabels) {
+    if (beginLabels)
+      beginActiveDebugRegions();
 
     // The current state of the internal command buffer is
     // undefined, so we have to bind and set up everything
@@ -8377,7 +8378,7 @@ namespace dxvk {
   }
 
 
-  void DxvkContext::endCurrentCommands() {
+  void DxvkContext::endCurrentCommands(bool endLabels) {
     this->spillRenderPass(true);
     this->flushSharedImages();
 
@@ -8389,7 +8390,8 @@ namespace dxvk {
 
     m_barrierTracker.clear();
 
-    endActiveDebugRegions();
+    if (endLabels)
+      endActiveDebugRegions();
   }
 
 
