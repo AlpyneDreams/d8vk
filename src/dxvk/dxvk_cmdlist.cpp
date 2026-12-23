@@ -151,6 +151,7 @@ namespace dxvk {
     if (vk->vkBeginCommandBuffer(commandBuffer, &info))
       throw DxvkError("DxvkCommandPool: Failed to begin command buffer");
 
+#if !defined(DXVK_EXTENDED)
     if (m_device->debugFlags().test(DxvkDebugFlag::Capture)) {
       auto vki = m_device->vki();
 
@@ -168,6 +169,7 @@ namespace dxvk {
       if (label.pLabelName)
         vki->vkCmdBeginDebugUtilsLabelEXT(commandBuffer, &label);
     }
+#endif
 
     return commandBuffer;
   }
@@ -816,8 +818,10 @@ namespace dxvk {
   void DxvkCommandList::endCommandBuffer(VkCommandBuffer cmdBuffer) {
     auto vk = m_device->vkd();
 
+#if !defined(DXVK_EXTENDED)
     if (m_device->debugFlags().test(DxvkDebugFlag::Capture))
       m_vki->vkCmdEndDebugUtilsLabelEXT(cmdBuffer);
+#endif
 
     if (vk->vkEndCommandBuffer(cmdBuffer))
       throw DxvkError("DxvkCommandList: Failed to end command buffer");

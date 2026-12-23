@@ -5434,8 +5434,10 @@ namespace dxvk {
         DxvkContextFlag::GpRenderPassSuspended,
         DxvkContextFlag::GpIndependentSets);
 
+#if !defined(DXVK_EXTENDED)
       if (unlikely(m_features.test(DxvkContextFeature::DebugUtils)))
         beginRenderPassDebugRegion();
+#endif
 
       this->renderPassBindFramebuffer(
         m_state.om.framebufferInfo,
@@ -5495,8 +5497,10 @@ namespace dxvk {
       if (!suspend)
         flushClears(false);
 
+#if !defined(DXVK_EXTENDED)
       if (unlikely(m_features.test(DxvkContextFeature::DebugUtils)))
         popDebugRegion(util::DxvkDebugLabelType::InternalRenderPass);
+#endif
     } else if (!suspend) {
       // We may end a previously suspended render pass
       if (m_flags.test(DxvkContextFlag::GpRenderPassSuspended)) {
@@ -5977,10 +5981,12 @@ namespace dxvk {
                   DxvkContextFlag::DirtyPushData);
     }
 
+#if !defined(DXVK_EXTENDED)
     if (unlikely(m_features.test(DxvkContextFeature::DebugUtils))) {
       m_cmd->cmdInsertDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
         vk::makeLabel(0xf0dca2, newPipeline->debugName()));
     }
+#endif
 
     // Bind global sampler set if needed and if the previous pipeline did not use it
     if (newLayout->usesSamplerHeap())
@@ -6150,12 +6156,14 @@ namespace dxvk {
     m_renderPassBarrierSrc.stages |= srcBarrier.stages;
     m_renderPassBarrierSrc.access |= srcBarrier.access;
 
+#if !defined(DXVK_EXTENDED)
     if (unlikely(m_features.test(DxvkContextFeature::DebugUtils))) {
       uint32_t color = getGraphicsPipelineDebugColor();
 
       m_cmd->cmdInsertDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
         vk::makeLabel(color, m_state.gp.pipeline->debugName()));
     }
+#endif
 
     // If the new pipeline uses the global sampler set when the
     // previous one didn't, re-bind it to the static set index 0.
@@ -8128,10 +8136,12 @@ namespace dxvk {
     if (resourceList.empty())
       return;
 
+#if !defined(DXVK_EXTENDED)
     if (unlikely(m_features.test(DxvkContextFeature::DebugUtils))) {
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
         vk::makeLabel(0xc0a2f0, "Memory defrag"));
     }
+#endif
 
     std::vector<DxvkRelocateBufferInfo> bufferInfos;
     std::vector<DxvkRelocateImageInfo> imageInfos;
@@ -8171,8 +8181,10 @@ namespace dxvk {
 
     m_cmd->setSubmissionBarrier();
 
+#if !defined(DXVK_EXTENDED)
     if (unlikely(m_features.test(DxvkContextFeature::DebugUtils)))
       m_cmd->cmdEndDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer);
+#endif
   }
 
 
