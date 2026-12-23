@@ -324,7 +324,7 @@ namespace dxvk {
       const char* dstName = bufferView->buffer()->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(cmdBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Clear view (",
+        vk::makeLabel(0x281616, str::format("Clear view (",
           dstName ? dstName : "unknown", ")").c_str()));
     }
 
@@ -2098,7 +2098,7 @@ namespace dxvk {
       if (unlikely(m_features.test(DxvkContextFeature::DebugUtils))) {
         const char* imageName = imageView->image()->info().debugName;
         m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-          vk::makeLabel(0xe6f0dc, str::format("Clear render target (", imageName ? imageName : "unknown", ")").c_str()));
+          vk::makeLabel(0x162816, str::format("Clear render target (", imageName ? imageName : "unknown", ")").c_str()));
       }
 
       // Set up a temporary render pass to execute the clear
@@ -3220,7 +3220,7 @@ namespace dxvk {
 
     label << ")";
 
-    uint32_t color = sampleCount > VK_SAMPLE_COUNT_1_BIT ? 0xf0dcf0 : 0xf0e6dc;
+    uint32_t color = sampleCount > VK_SAMPLE_COUNT_1_BIT ? 0x281628 : 0x1c1d28;
 
     pushDebugRegion(vk::makeLabel(color, label.str().c_str()),
       util::DxvkDebugLabelType::InternalRenderPass);
@@ -3303,7 +3303,7 @@ namespace dxvk {
       const char* srcName = srcView->image()->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Blit (",
+        vk::makeLabel(0x281616, str::format("Blit (",
           dstName ? dstName : "unknown", ", ",
           srcName ? srcName : "unknown", ")").c_str()));
     }
@@ -3684,7 +3684,7 @@ namespace dxvk {
       const char* srcName = buffer->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Upload image (",
+        vk::makeLabel(0x281616, str::format("Upload image (",
           dstName ? dstName : "unknown", ", ",
           srcName ? srcName : "unknown", ")").c_str()));
     }
@@ -3966,7 +3966,7 @@ namespace dxvk {
       const char* srcName = image->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Readback image (",
+        vk::makeLabel(0x281616, str::format("Readback image (",
           dstName ? dstName : "unknown", ", ",
           srcName ? srcName : "unknown", ")").c_str()));
     }
@@ -4124,7 +4124,7 @@ namespace dxvk {
       if (unlikely(m_features.test(DxvkContextFeature::DebugUtils))) {
         const char* dstName = imageView->image()->info().debugName;
 
-        m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer, vk::makeLabel(0xf0dcdc,
+        m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer, vk::makeLabel(0x281616,
           str::format("Clear view (", dstName ? dstName : "unknown", ")").c_str()));
       }
 
@@ -4241,7 +4241,7 @@ namespace dxvk {
     if (unlikely(m_features.test(DxvkContextFeature::DebugUtils))) {
       const char* dstName = imageView->image()->info().debugName;
 
-      m_cmd->cmdBeginDebugUtilsLabel(cmdBuffer, vk::makeLabel(0xf0dcdc,
+      m_cmd->cmdBeginDebugUtilsLabel(cmdBuffer, vk::makeLabel(0x281616,
         str::format("Clear view (", dstName ? dstName : "unknown", ")").c_str()));
     }
 
@@ -4438,7 +4438,7 @@ namespace dxvk {
       const char* srcName = srcImage->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Copy image (",
+        vk::makeLabel(0x281616, str::format("Copy image (",
           dstName ? dstName : "unknown", ", ",
           srcName ? srcName : "unknown", ")").c_str()));
     }
@@ -4876,7 +4876,7 @@ namespace dxvk {
       const char* srcName = srcImage->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Resolve pass (",
+        vk::makeLabel(0x281616, str::format("Resolve pass (",
           dstName ? dstName : "unknown", ", ",
           srcName ? srcName : "unknown", ")").c_str()));
     }
@@ -4981,7 +4981,7 @@ namespace dxvk {
       const char* srcName = srcImage->info().debugName;
 
       m_cmd->cmdBeginDebugUtilsLabel(DxvkCmdBuffer::ExecBuffer,
-        vk::makeLabel(0xf0dcdc, str::format("Resolve (",
+        vk::makeLabel(0x281616, str::format("Resolve (",
           dstName ? dstName : "unknown", ", ",
           srcName ? srcName : "unknown", ")").c_str()));
     }
